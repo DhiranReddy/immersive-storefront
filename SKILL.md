@@ -18,11 +18,11 @@ It suits a small range with strong product photos: food, drinks, cosmetics, snea
 5. **Build them one at a time**, checking speed after each.
 6. **Test and report** as described at the end.
 
-If an existing brand or site is given as inspiration, take the structure and the level of care. Make the name, copy, colours, photos and layout the client's own.
+If an existing site or video is given as inspiration, **watch it all the way through and list its scenes before designing anything**: what fills the screen, what moves, what the visitor touches, and what happens after. Working from memory or from a general idea of the style gives something that only partly matches. Then take the structure and the level of care. Make the name, copy, colours, photos and layout the client's own.
 
 ## Section menu
 
-Each section needs one interaction and one clear way to buy.
+Each section needs one interaction and one clear way to buy. Treat each as a full-screen set with its own colour and its own object, not as another band of cards on the same background. That change of set is most of what makes these sites feel like a place.
 
 | Section | What happens | Leads to | Watch out for |
 |---|---|---|---|
@@ -35,6 +35,9 @@ Each section needs one interaction and one clear way to buy.
 | **Photo mosaic** | Tiles expand to show a product with a short line | Add from the tile | Do not style these as customer reviews unless they are |
 | **Receipt checkout** | The order prints as a receipt beside a short form | Place order | Ask only for what delivery needs |
 | **Packed bag** | The order is packed and stamped with its number | Track, or start again | Show it only after the server confirms |
+| **Weigh it** | Items fall onto a kitchen scale, and the needle and total respond | Add all | The weight comes from product data, not from the physics |
+| **Spin it** | Drag to turn a 3D product on a plate, and change its colour | Add this one | Needs a real model. Show a photo until it loads |
+| **Turning wall** | A grid of blocks flips together to show the next photo | Add this one | Check that the blocks lie flat when still |
 | **Playful footer** | Product shapes that can be knocked about | Order now | Decoration only, so it loads last |
 
 ## Choosing the technique
@@ -43,7 +46,7 @@ Start at the top and move down only when the effect needs it.
 
 1. **Cut-out photos with CSS transforms.** Transparent images moved, scaled and stacked. This covers most "3D" food and product sites, and real photos look more appetising than most models.
 2. **2D physics** (Matter.js or similar) for dropping, stacking and knocking things about. Draw with cut-out photos and use simple circles and boxes for collisions.
-3. **Real 3D** (Three.js or React Three Fiber) only when people need to turn the object around and a good model exists. A poor model looks worse than a photo.
+3. **Real 3D** (Three.js or React Three Fiber) only when people need to turn the object around and a good model exists. A poor model looks worse than a photo. If the client has none, look for a model with a licence that allows it, such as Creative Commons Attribution, and put the credit on the page. Rendering all product images from the same model keeps colours and light consistent, but say clearly that they are not photos of the real product.
 
 **Photos.** The exploded view needs each layer as its own cut-out, shot or edited from the same angle and light. Check this early, because it is what most often stops the effect. Use the client's photos or licensed ones, record the source, and credit where the licence asks. If images are AI-generated, tell the client: a picture that does not match what arrives is a complaint waiting to happen.
 
@@ -74,8 +77,12 @@ update();
 
 With many layers, scale the 60px spread so the whole stack fits a phone screen. With reduced motion, show the layers already separated and shorten the section. Keep names and details as real text in the page, not inside the image. Do not put `overflow: hidden` on a parent, because it stops the sticky stage from sticking.
 
+**From a 3D model:** split it into named parts, such as sole, upper and laces, and move each along one axis. Put it back together before the scene ends, so the last thing people see is the product. Check the widest spread on a short screen, because loose parts run off the top first.
+
 ### Physics
 
+- Step the simulation at a fixed 1/60 second and keep the leftover time for the next frame. Uneven steps make things jump and bounce off by themselves.
+- Make floors and walls thick, and drop items inside the walls. Fast objects pass straight through thin ones.
 - Turn on sleeping, so settled objects stop using the processor.
 - Create the scene when it is near the screen. Pause it when it leaves or the tab is hidden.
 - Limit the number of objects (about 25 on phones) and cap the canvas pixel ratio at 2.

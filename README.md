@@ -13,7 +13,7 @@
 
 <p align="center">
   <img alt="Claude skill" src="https://img.shields.io/badge/Claude-Skill-D97757">
-  <img alt="Sections: 10" src="https://img.shields.io/badge/Sections-10-0a5c36">
+  <img alt="Sections: 13" src="https://img.shields.io/badge/Sections-13-0a5c36">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-000">
 </p>
 
@@ -25,11 +25,23 @@ Most 3D product sites are a pile of effects with no shop behind them. This skill
 
 > By **Dhiran Reddy**.
 
+## Before and after
+
+![SnapKart, first the original plain shoe shop, then the rebuilt one: a 3D shoe that comes apart, a page-turning lookbook, shoes dropped on a scale, tear-off coupons and a packed box.](examples/before-after.webp)
+
+[SnapKart](https://github.com/DhiranReddy/e-commerce-website), my practice shoe shop, before and after.
+
+- **One idea:** weight. Shoes are sold by the gram, so the scale, the receipt and the cart all show it.
+- **Nine full-screen scenes,** each with its own colour and one thing to do. Every one leads to the same cart.
+- **A real shop underneath.** It works with the keyboard, with reduced motion, and with photos when 3D is not available.
+
+It is a demo: prices and weights are samples, and no payment is taken. The rebuilt version is not in the SnapKart repo yet. Shoe model: "Materials Variants Shoe" by Shopify, from the Khronos glTF Sample Assets, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), split into parts and recoloured.
+
 ## What it covers
 
 | Area | Included |
 |---|---|
-| **Sections** | Hero carousel, exploded view, menu tabs, tray builder, portion picker, tear-off offers, photo mosaic, receipt checkout, packed bag, playful footer |
+| **Sections** | Hero carousel, exploded view, menu tabs, tray builder, portion picker, tear-off offers, photo mosaic, receipt checkout, packed bag, weigh it, spin it, turning wall, playful footer |
 | **Technique** | Cut-out photos first, then 2D physics, then real 3D only when it is needed |
 | **The shop** | One cart, server-side prices, safe ordering, admin panel |
 | **Speed and access** | Scenes load late, keyboard and reduced motion supported, photo fallback |
