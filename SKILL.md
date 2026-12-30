@@ -18,11 +18,20 @@ It suits a small range with strong product photos: food, drinks, cosmetics, snea
 5. **Build them one at a time**, checking speed after each.
 6. **Test and report** as described at the end.
 
-If an existing site or video is given as inspiration, **watch it all the way through and list its scenes before designing anything**: what fills the screen, what moves, what the visitor touches, and what happens after. Working from memory or from a general idea of the style gives something that only partly matches. Then take the structure and the level of care. Make the name, copy, colours, photos and layout the client's own.
+If an existing site or video is given as inspiration, **watch it all the way through and list its scenes before designing anything**: what fills the screen, what moves, what the visitor touches, and what happens after. Working from memory or from a general idea of the style gives something that only partly matches. Then take the structure and the level of care. Make the name, logo, copy, photos and products the client's own.
+
+If the user wants it to match the reference closely, small frames are not enough:
+
+- Take sharp, full-size frames of every scene, including the opening. Early scenes are easy to miss.
+- Put your scene beside the reference frame, one scene at a time, and list what differs: wall colour and texture, light, lettering, object size, where the text sits, what moves.
+- Match the strength of the colours. Quietly toning them down to something safer is the change people notice first.
+- Say plainly what will still differ, such as fewer products or no photos of people, before they find it themselves.
 
 ## Section menu
 
 Each section needs one interaction and one clear way to buy. Treat each as a full-screen set with its own colour and its own object, not as another band of cards on the same background. That change of set is most of what makes these sites feel like a place.
+
+A flat colour looks like a slide. Give each wall a material (plaster, tiles, wood, paper), one light from one side, and a soft shadow such as leaves or a window frame. Every object on it then takes its light from the same side and has a shadow where it touches the ground.
 
 | Section | What happens | Leads to | Watch out for |
 |---|---|---|---|
@@ -36,8 +45,8 @@ Each section needs one interaction and one clear way to buy. Treat each as a ful
 | **Receipt checkout** | The order prints as a receipt beside a short form | Place order | Ask only for what delivery needs |
 | **Packed bag** | The order is packed and stamped with its number | Track, or start again | Show it only after the server confirms |
 | **Weigh it** | Items fall onto a kitchen scale, and the needle and total respond | Add all | The weight comes from product data, not from the physics |
-| **Spin it** | Drag to turn a 3D product on a plate, and change its colour | Add this one | Needs a real model. Show a photo until it loads |
-| **Turning wall** | A grid of blocks flips together to show the next photo | Add this one | Check that the blocks lie flat when still |
+| **Spin it** | Drag to turn a 3D product on a plate, and change its colour | Add this one | A set of rendered frames looks more real than a live model. Arrow keys must turn it too |
+| **Turning wall** | A grid of blocks flips together to show the next photo | Add this one | Check that the blocks lie flat when still, with no gaps in the picture |
 | **Playful footer** | Product shapes that can be knocked about | Order now | Decoration only, so it loads last |
 
 ## Choosing the technique
@@ -46,9 +55,24 @@ Start at the top and move down only when the effect needs it.
 
 1. **Cut-out photos with CSS transforms.** Transparent images moved, scaled and stacked. This covers most "3D" food and product sites, and real photos look more appetising than most models.
 2. **2D physics** (Matter.js or similar) for dropping, stacking and knocking things about. Draw with cut-out photos and use simple circles and boxes for collisions.
-3. **Real 3D** (Three.js or React Three Fiber) only when people need to turn the object around and a good model exists. A poor model looks worse than a photo. If the client has none, look for a model with a licence that allows it, such as Creative Commons Attribution, and put the credit on the page. Rendering all product images from the same model keeps colours and light consistent, but say clearly that they are not photos of the real product.
+3. **Rendered frames** when the product must look real and only turns or comes apart in a planned way. Render it once in Blender, then show the pictures. This is usually the better answer for shoes, cloth, food and metal, which look like plastic in live 3D.
+4. **Real 3D** (Three.js or React Three Fiber) only when people need to turn the object freely in any direction and a good model exists. A poor model looks worse than a photo. If the client has none, look for a model with a licence that allows it, such as Creative Commons Attribution, and put the credit on the page. Rendering all product images from the same model keeps colours and light consistent, but say clearly that they are not photos of the real product.
 
 **Photos.** The exploded view needs each layer as its own cut-out, shot or edited from the same angle and light. Check this early, because it is what most often stops the effect. Use the client's photos or licensed ones, record the source, and credit where the licence asks. If images are AI-generated, tell the client: a picture that does not match what arrives is a complaint waiting to happen.
+
+### Rendered frames
+
+A browser has to draw a model in a few milliseconds, so it skips most of what makes a material look real. A render can take a minute over the same picture.
+
+- **Fix the material before the lighting.** Weave, tiny fibres, stitching and slightly uneven edges do more than extra lights. Fibres that are too long look like fur.
+- **Soft light plus a floor.** One large light, a weaker one opposite, and a surface below that bounces light back up. Without that bounce, white soles turn grey.
+- **Turning:** 36 frames, one every 10 degrees, is smooth enough to drag. Load the first at once and the rest when the section is near.
+- **Coming apart:** 36 frames tied to scroll. Keep the part names as real text over the picture.
+- **Colours:** render one neutral version with a mask for each part, then colour the frames afterwards. Changing a colour then takes seconds instead of a new render.
+- **Transparent WebP** at the size shown, with the contact shadow saved in the picture.
+- **Check at full size on the real background.** Cropped toes, see-through parts and hard edges hide in small previews.
+
+One model in many colours still looks like one product. If the range needs variety, it needs more models or real photos.
 
 ### Exploded view
 
